@@ -392,7 +392,7 @@ export default function ChooseThemeClient({
   const handleContinue = () => {
     setIsNavigating(true);
     if (selectedId !== recommendedId) {
-      fetch(`/api/update/${siteId}`, {
+      fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/update/${siteId}`, {
         method:  'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ template_id: selectedId }),

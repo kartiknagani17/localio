@@ -276,7 +276,7 @@ export default function CustomDomainDialog({
   const handlePublish = useCallback(async (subscriptionId: string) => {
     setStep('processing');
     try {
-      const res = await fetch(`/api/publish/${siteId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/publish/${siteId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subscriptionId, userId }),
@@ -301,7 +301,7 @@ export default function CustomDomainDialog({
     }
     setDomainError(null); setConnecting(true);
     try {
-      const res = await fetch(`/api/domain/${siteId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/domain/${siteId}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ domain: raw }),
       });
@@ -317,7 +317,7 @@ export default function CustomDomainDialog({
   const handleRemove = async () => {
     setDomainError(null); setRemoving(true);
     try {
-      const res = await fetch(`/api/domain/${siteId}`, { method: 'DELETE' });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/domain/${siteId}`, { method: 'DELETE' });
       const data = await res.json() as { error?: string };
       if (!res.ok) throw new Error(data.error ?? 'Failed to remove domain');
       onDomainSaved(null);

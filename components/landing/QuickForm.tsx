@@ -156,7 +156,7 @@ export default function QuickForm({ onClose }: QuickFormProps) {
     setIsGenerating(true);
     setError(null);
     try {
-      const res  = await fetch('/api/generate', {
+      const res  = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/generate`, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ businessName: businessName.trim(), city: city.trim(), businessType: resolvedType }),
@@ -164,7 +164,7 @@ export default function QuickForm({ onClose }: QuickFormProps) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Generation failed');
       // Route through theme picker before landing in the editor
-      window.location.href = `/choose-theme/${data.siteId}`;
+      window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH}/choose-theme/${data.siteId}`;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setIsGenerating(false);

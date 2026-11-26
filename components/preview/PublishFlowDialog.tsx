@@ -224,7 +224,7 @@ export default function PublishFlowDialog({
   const handlePublish = useCallback(async (subscriptionId: string) => {
     setStep('processing');
     try {
-      const res = await fetch(`/api/publish/${siteId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/publish/${siteId}`, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ subscriptionId, userId }),
@@ -267,7 +267,7 @@ export default function PublishFlowDialog({
     setDraftLoading(true);
     if (userId) {
       try {
-        await fetch(`/api/claim/${siteId}`, { method: 'POST' });
+        await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/claim/${siteId}`, { method: 'POST' });
       } catch { /* ignore — site still saves in preview, user can find it */ }
     }
     router.push('/dashboard');
@@ -604,7 +604,7 @@ export default function PublishFlowDialog({
 
             <div style={{ textAlign: 'center', paddingTop: 4 }}>
               <a
-                href="/dashboard"
+                href={`${process.env.NEXT_PUBLIC_BASE_PATH}/dashboard`}
                 style={{ fontSize: 13, color: '#4F46E5', textDecoration: 'none', fontWeight: 600 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.textDecoration = 'underline'; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.textDecoration = 'none'; }}

@@ -173,7 +173,7 @@ export default function Hero({ onCTAClick }: HeroProps) {
             </a>
             {/* Auth nav — desktop only */}
             {userEmail ? (
-              <a href="/dashboard" className="hide-mobile" style={{
+              <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/dashboard`} className="hide-mobile" style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 padding: '6px 14px 6px 6px',
                 background: 'rgba(255,255,255,0.10)',
@@ -199,7 +199,7 @@ export default function Hero({ onCTAClick }: HeroProps) {
                 <span>Dashboard</span>
               </a>
             ) : (
-              <a href="/dashboard" className="hide-mobile" style={{
+              <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/dashboard`} className="hide-mobile" style={{
                 padding: '8px 16px',
                 background: 'rgba(255,255,255,0.10)',
                 border: '1px solid rgba(255,255,255,0.18)',
@@ -318,7 +318,7 @@ export default function Hero({ onCTAClick }: HeroProps) {
           </button>
           {/* Auth link — mobile only, inside the menu */}
           <a
-            href="/dashboard"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH}/dashboard`}
             onClick={() => setMenuOpen(false)}
             style={{
               display: 'flex', alignItems: 'center', gap: 8,

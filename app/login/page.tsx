@@ -256,7 +256,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <a href="/" style={S.backLink}>← Back to home</a>
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/`} style={S.backLink}>← Back to home</a>
         </div>
       </div>
     </div>

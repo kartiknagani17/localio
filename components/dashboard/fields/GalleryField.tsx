@@ -29,7 +29,7 @@ export default function GalleryField({ siteId, value, onChange }: GalleryFieldPr
       formData.append('label', '');
 
       try {
-        const res = await fetch(`/api/upload/${siteId}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/upload/${siteId}`, {
           method: 'POST',
           body: formData,
         });

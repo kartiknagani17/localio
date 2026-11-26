@@ -88,7 +88,7 @@ export default function DashboardClient({ userEmail, sites: initialSites }: Dash
         height:       60,
         gap:          16,
       }}>
-        <a href="/" style={{ fontSize: 20, fontWeight: 800, color: '#111', textDecoration: 'none', letterSpacing: '-0.03em' }}>
+        <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/`} style={{ fontSize: 20, fontWeight: 800, color: '#111', textDecoration: 'none', letterSpacing: '-0.03em' }}>
           Localio
         </a>
         <div style={{ flex: 1 }} />
@@ -129,7 +129,7 @@ export default function DashboardClient({ userEmail, sites: initialSites }: Dash
             </p>
           </div>
           <a
-            href="/"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH}/`}
             style={{
               display:        'inline-flex',
               alignItems:     'center',
@@ -170,7 +170,7 @@ export default function DashboardClient({ userEmail, sites: initialSites }: Dash
               Answer 3 quick questions and we&apos;ll build your business website in seconds.
             </p>
             <a
-              href="/"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH}/`}
               style={{
                 display:        'inline-flex',
                 padding:        '12px 24px',

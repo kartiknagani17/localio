@@ -447,7 +447,7 @@ export default function PreviewClient({
     setHasMadeChanges(true);
     setTemplateSaveError(null);
     if (id === currentTemplateId) return;
-    fetch(`/api/update/${siteId}`, {
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/api/update/${siteId}`, {
       method:  'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify({ template_id: id }),

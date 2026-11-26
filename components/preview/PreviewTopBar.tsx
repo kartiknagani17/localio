@@ -80,12 +80,12 @@ export default function PreviewTopBar({
     await onPublishChanges();
     setPublishing(false);
     setShowLeaveDialog(false);
-    if (pendingUrl) window.location.href = pendingUrl;
+    if (pendingUrl) window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH}${pendingUrl}`;
   }, [onPublishChanges, pendingUrl]);
 
   const handleDiscardAndLeave = useCallback(() => {
     setShowLeaveDialog(false);
-    if (pendingUrl) window.location.href = pendingUrl;
+    if (pendingUrl) window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH}${pendingUrl}`;
   }, [pendingUrl]);
 
   /* ── Publish button (shared between normal + preview overlay) ─────────── */
@@ -268,7 +268,7 @@ export default function PreviewTopBar({
 
         {/* Dashboard button */}
         <a
-          href="/dashboard"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH}/dashboard`}
           onClick={handleDashboardClick}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
