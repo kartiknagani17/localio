@@ -13,7 +13,7 @@ export async function extractBusinessData(
   raw: ExtractInput
 ): Promise<BusinessData> {
   const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     generationConfig: {
       temperature: 0.7,
       maxOutputTokens: 65536, // avoid truncation of full BusinessData JSON
